@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>TerminalKit.Avalonia</PackageId>
+    <Description>终端控件宿主:TerminalView 控件、组合渲染宿主、键盘/IME/鼠标输入适配(Avalonia 12.x)</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>terminal;avalonia;control;rendering;input;xterm</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TerminalKit\TerminalKit.csproj" />
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Skia" />
+    <PackageReference Include="SkiaSharp" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <!-- 吸收自 RoyalTerminal(MIT)的源码豁免:CS1591 未写 XML 文档,CA 系列为吸收代码既有模式 -->
+    <NoWarn>$(NoWarn);CS1591;CA1852;CA2007;CA1510;CA1861;CA1860;CA1305;CA2211;CA1819</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 吸收自 RoyalTerminal(MIT)的源码不强制 StyleCop(与 AceShell 整合方式一致) -->
+    <PackageReference Remove="StyleCop.Analyzers" />
+  </ItemGroup>
+
+</Project>

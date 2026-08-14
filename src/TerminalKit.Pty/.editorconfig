@@ -1,0 +1,30 @@
+# TerminalKit.Pty 吸收自 RoyalTerminal(MIT)的源码保留上游风格,
+# 遮蔽根 .editorconfig 的 IDE 风格规则与命名规则(与 AceShell 整合方式一致)。
+root = true
+
+[*.cs]
+dotnet_diagnostic.IDE0073.severity = none
+dotnet_diagnostic.IDE0090.severity = none
+dotnet_diagnostic.IDE0301.severity = none
+dotnet_diagnostic.IDE0161.severity = none
+dotnet_diagnostic.IDE0005.severity = none
+dotnet_diagnostic.IDE0011.severity = none
+dotnet_diagnostic.IDE0017.severity = none
+dotnet_diagnostic.IDE0028.severity = none
+dotnet_diagnostic.IDE0039.severity = none
+dotnet_diagnostic.IDE0044.severity = none
+dotnet_diagnostic.IDE0058.severity = none
+dotnet_diagnostic.IDE0059.severity = none
+dotnet_diagnostic.IDE0060.severity = none
+dotnet_diagnostic.IDE0063.severity = none
+dotnet_diagnostic.IDE0074.severity = none
+dotnet_diagnostic.IDE0120.severity = none
+dotnet_diagnostic.IDE0130.severity = none
+dotnet_diagnostic.IDE0200.severity = none
+dotnet_diagnostic.IDE0251.severity = none
+dotnet_diagnostic.IDE0290.severity = none
+
+dotnet_naming_rule.types_should_be_pascalcase.severity = none
+dotnet_naming_rule.local_variables_should_be_camelcase.severity = none
+dotnet_naming_rule.private_fields_should_be_underscore_camelcase.severity = none
+dotnet_naming_rule.constants_should_be_pascalcase.severity = none

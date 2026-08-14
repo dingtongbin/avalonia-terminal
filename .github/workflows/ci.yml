@@ -1,0 +1,61 @@
+# Copyright (c) TerminalKit Contributors. All rights reserved.
+# Licensed under the LGPL-2.1-or-later license. See LICENSE file in the project root.
+
+# CI:push/PR → build(Release)+ test + pack;tag v* → 发布 4 包到 NuGet.org
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+jobs:
+  build-test-pack:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build (0 错误 0 警告)
+        run: dotnet build AceShell.TerminalKit.slnx -c Release
+
+      - name: Test(真实 shell 环境缺失的测试运行时跳过)
+        run: dotnet test AceShell.TerminalKit.slnx -c Release --no-build
+
+      - name: Pack 4 库
+        run: |
+          dotnet pack src/TerminalKit.Abstractions -c Release --no-build -o dist
+          dotnet pack src/TerminalKit -c Release --no-build -o dist
+          dotnet pack src/TerminalKit.Avalonia -c Release --no-build -o dist
+          dotnet pack src/TerminalKit.Pty -c Release --no-build -o dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nupkg-${{ matrix.os }}
+          path: dist/*.nupkg
+
+  publish-nuget:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build-test-pack
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: nupkg-*
+          merge-multiple: true
+          path: dist
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: 发布 4 包到 NuGet.org
+        run: dotnet nuget push 'dist/*.nupkg' --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate

@@ -1,0 +1,29 @@
+# 构建产物
+bin/
+obj/
+artifacts/
+dist/
+*.user
+
+# IDE
+.vs/
+.idea/
+*.suo
+
+# 拷贝自 AceShell 的参考源码(不入库)
+AceShell/
+
+# NuGet
+*.nupkg
+packages/
+
+# 本地配置
+nuget.local.config
+
+# AI 工具配置/指令文件(不入库)
+AGENTS.md
+.opencode/
+.zcode/
+.claude/
+.cursor/
+*.code-workspace

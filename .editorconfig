@@ -1,0 +1,115 @@
+# AceShell.TerminalKit 编辑器配置,UTF-8 无 BOM + LF 强制,对齐 AceShell 习惯
+root = true
+
+[*]
+indent_style = space
+indent_size = 4
+end_of_line = lf
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+[*.{cs,csproj,props,targets,axaml,toml,md,json,bat}]
+indent_size = 4
+
+# 生成代码不参与静态分析
+[**/obj/**]
+generated_code = true
+
+[*.cs]
+# 文件头(版权头)强制
+file_header_template = Copyright (c) TerminalKit Contributors. All rights reserved.\nLicensed under the LGPL-2.1-or-later license. See LICENSE file in the project root.
+dotnet_diagnostic.IDE0073.severity = error
+
+# ---- .NET 命名规范 ----
+# 类型 PascalCase
+dotnet_naming_rule.types_should_be_pascalcase.severity = error
+dotnet_naming_rule.types_should_be_pascalcase.symbols = types
+dotnet_naming_rule.types_should_be_pascalcase.style = pascalcase
+dotnet_naming_symbols.types.applicable_kinds = class, struct, interface, enum, delegate
+dotnet_naming_symbols.types.applicable_accessibilities = public, internal, private, protected, protected_internal, private_protected
+dotnet_naming_style.pascalcase.required_prefixes =
+dotnet_naming_style.pascalcase.required_suffixes =
+dotnet_naming_style.pascalcase.word_separator =
+dotnet_naming_style.pascalcase.capitalization = pascal_case
+
+# 局部变量与参数 camelCase
+dotnet_naming_rule.local_variables_should_be_camelcase.severity = error
+dotnet_naming_rule.local_variables_should_be_camelcase.symbols = local_variables
+dotnet_naming_rule.local_variables_should_be_camelcase.style = camelcase
+dotnet_naming_symbols.local_variables.applicable_kinds = local, parameter
+dotnet_naming_symbols.local_variables.applicable_accessibilities = local, parameter
+dotnet_naming_style.camelcase.required_prefixes =
+dotnet_naming_style.camelcase.capitalization = camel_case
+
+# 私有/受保护字段 _camelCase
+dotnet_naming_rule.private_fields_should_be_underscore_camelcase.severity = error
+dotnet_naming_rule.private_fields_should_be_underscore_camelcase.symbols = private_fields
+dotnet_naming_rule.private_fields_should_be_underscore_camelcase.style = underscore_camelcase
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private, protected, private_protected
+dotnet_naming_style.underscore_camelcase.required_prefix = _
+dotnet_naming_style.underscore_camelcase.capitalization = camel_case
+
+# 常量 PascalCase
+dotnet_naming_rule.constants_should_be_pascalcase.severity = error
+dotnet_naming_rule.constants_should_be_pascalcase.symbols = constants
+dotnet_naming_rule.constants_should_be_pascalcase.style = pascalcase
+dotnet_naming_symbols.constants.applicable_kinds = field
+dotnet_naming_symbols.constants.required_modifiers = const
+dotnet_naming_style.pascalcase_for_constants.required_prefixes =
+dotnet_naming_style.pascalcase_for_constants.capitalization = pascal_case
+
+# ---- C# 代码风格 ----
+csharp_style_namespace_declarations = file_scoped:error
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_style_var_elsewhere = true:suggestion
+csharp_style_var_for_built_in_types = false:suggestion
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true:error
+csharp_new_line_before_catch = true:error
+csharp_new_line_before_finally = true:error
+csharp_prefer_braces = true:error
+csharp_style_pattern_matching_over_is_as_cast_check = true:suggestion
+csharp_style_throw_expression = true:suggestion
+csharp_style_conditional_delegate_call = true:suggestion
+dotnet_diagnostic.IDE0090.severity = suggestion
+dotnet_diagnostic.IDE0301.severity = suggestion
+
+# ---- StyleCop.Analyzers 关键规则 ----
+# 元素必须有文档注释(public 成员,与 CS1591 协同)
+dotnet_diagnostic.SA1600.severity = error
+# 文件头必须存在、含版权声明(存在性由 IDE0073 强制,SA1633 模板匹配与文件头字节差异苛求,关闭)
+dotnet_diagnostic.SA1633.severity = none
+dotnet_diagnostic.SA1634.severity = error
+dotnet_diagnostic.SA1635.severity = error
+dotnet_diagnostic.SA1651.severity = error
+# 成员顺序:常量、字段、构造函数、属性、方法;公共在前
+dotnet_diagnostic.SA1201.severity = error
+dotnet_diagnostic.SA1203.severity = error
+# 元素之间空行分隔
+dotnet_diagnostic.SA1516.severity = error
+# 文件内的第一个类型与文件名匹配
+dotnet_diagnostic.SA1649.severity = error
+# 以下规则与项目规范冲突,中文注释优先、现代 C# 惯例,关闭:
+# SA1200:要求 using 置于命名空间内,与文件作用域命名空间 + 顶部 using 的社区惯例冲突
+dotnet_diagnostic.SA1200.severity = none
+# SA1629/SA1642:要求英文句号与英文标准措辞,与中文文档注释规范冲突
+dotnet_diagnostic.SA1629.severity = none
+dotnet_diagnostic.SA1642.severity = none
+# SA1101:现代 C# 惯例不使用 this. 前缀;SA1309:私有字段 _ 前缀为项目规范约定
+dotnet_diagnostic.SA1101.severity = none
+dotnet_diagnostic.SA1309.severity = none
+dotnet_diagnostic.SA1124.severity = none
+# SA1202/SA1204:public 优先与 static 优先两条顺序规则对 private static 辅助方法
+# 必然冲突,顺序由人工维护,关闭
+dotnet_diagnostic.SA1202.severity = none
+dotnet_diagnostic.SA1204.severity = none
+# SA1623:属性文档必须以 'Gets' 开头,与中文文档注释规范冲突
+dotnet_diagnostic.SA1623.severity = none
+# SA1313:record 位置参数(生成同名公开属性)遵循大写惯例,与参数 camelCase 规则冲突
+dotnet_diagnostic.SA1313.severity = none
+
+# DispatchProxy.Invoke 基类签名含 nullable 数组注解(object?[]?),SA1011 误报,按文件豁免
+[tests/TerminalKit.Tests/TerminalDropTests.cs]
+dotnet_diagnostic.SA1011.severity = none

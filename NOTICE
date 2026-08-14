@@ -1,0 +1,49 @@
+AceShell.TerminalKit — Third-Party Notices
+==========================================
+
+本库的终端模拟器内核(屏幕缓冲/VT 解析)、Skia 渲染器、Avalonia 控件宿主与
+本地 PTY 数据源源码,基于以下项目改造:
+
+RoyalTerminal 0.5.0
+--------------------
+- 项目地址: https://github.com/royalapplications/RoyalTerminal
+- 许可证:   MIT License
+- 版权:     Copyright (c) 2026 Royal Apps Contributors
+- 许可文本:
+
+  MIT License
+
+  Copyright (c) 2026 Royal Apps Contributors
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+所有吸收文件均保留原 MIT 版权头,并追加改造声明:
+  "// 基于 RoyalTerminal(MIT)源码改造,见 NOTICE"
+
+winpty 0.4.3(随 TerminalKit.Pty 分发的二进制)
+------------------------------------------------
+- 项目地址: https://github.com/rprichard/winpty
+- 许可证:   MIT License
+- 版权:     Copyright (c) 2011-2016 Ryan Prichard
+- 用途:     Windows PTY 后端(控制台 API 模拟),默认替代 ConPTY
+- 二进制:   winpty.dll / winpty-agent.exe(src/TerminalKit.Pty/winpty/)
+- 许可文本: 见 src/TerminalKit.Pty/winpty/LICENSE(与上 MIT 文本一致,版权人不同)
+
+其余部分 Copyright (c) 2026 TerminalKit Contributors,以 LGPL-2.1-or-later 授权。
+公共 API 设计参考 xterm.js(Apache-2.0)的 core + addon 模式。

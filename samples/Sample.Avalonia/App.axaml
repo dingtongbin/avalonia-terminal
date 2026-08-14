@@ -1,0 +1,12 @@
+<!--
+  Copyright (c) TerminalKit Contributors. All rights reserved.
+  Licensed under the LGPL-2.1-or-later license. See LICENSE file in the project root.
+-->
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Sample.Avalonia.App"
+             RequestedThemeVariant="Dark">
+    <Application.Styles>
+        <FluentTheme />
+    </Application.Styles>
+</Application>

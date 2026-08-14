@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/Sample.Avalonia/Sample.Avalonia.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/TerminalKit.Abstractions/TerminalKit.Abstractions.csproj" />
+    <Project Path="src/TerminalKit.Avalonia/TerminalKit.Avalonia.csproj" />
+    <Project Path="src/TerminalKit.Pty/TerminalKit.Pty.csproj" />
+    <Project Path="src/TerminalKit/TerminalKit.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TerminalKit.Tests/TerminalKit.Tests.csproj" />
+  </Folder>
+</Solution>

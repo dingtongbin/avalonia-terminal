@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>TerminalKit.Abstractions</PackageId>
+    <Description>终端数据源契约层:ITerminalDataSource、TerminalSize 与事件参数,零实现</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>terminal;abstractions;contracts;xterm</PackageTags>
+  </PropertyGroup>
+
+</Project>
