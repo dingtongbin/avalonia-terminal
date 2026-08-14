@@ -24,11 +24,23 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
+      - name: Install fonts (Linux, 字体渲染测试依赖)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-cascadia-code
+
       - name: Build (0 错误 0 警告)
         run: dotnet build AceShell.TerminalKit.slnx -c Release
 
       - name: Test(真实 shell 环境缺失的测试运行时跳过)
-        run: dotnet test AceShell.TerminalKit.slnx -c Release --no-build
+        run: dotnet test AceShell.TerminalKit.slnx -c Release --no-build --logger "trx;LogFileName=test-results.trx"
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ matrix.os }}
+          path: tests/TerminalKit.Tests/TestResults/
+          if-no-files-found: ignore
 
       - name: Pack 4 库
         run: |
