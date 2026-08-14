@@ -34,7 +34,14 @@ public class GlyphDescentClipDiagnosticTests
     [Fact]
     public void RenderedGlyphBottom_DoesNotExceedRowClipBoundary()
     {
-        using var typeface = SKTypeface.FromFamilyName("Cascadia Mono") ?? SKTypeface.Default;
+        using var typeface = SKTypeface.FromFamilyName("Cascadia Mono");
+        if (typeface is null)
+        {
+            // 诊断目标字体缺失(如 Linux 未安装 fonts-cascadia-code)时跳过,
+            // 避免 fallback 字体度量差异导致断言误报。
+            Assert.Skip("Cascadia Mono 不可用,跳过字形下伸诊断");
+        }
+
         _output.WriteLine($"typeface: {typeface.FamilyName}");
 
         const float fontSize = 16f; // 12pt × 96/72 = 16px(TerminalControl 实际传给渲染器的字号)
